@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenCharm — Brand guidelines · The Recording</title>
+<meta name="description" content="The ScreenCharm brand guidelines, played as a screen recording: 28 scenes, 8 clips, 02:20.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#231313; --ink2:#332323; --ink3:#4a3838; --blush:#fff8f8; --pink:#ec38a5; --petal:#ffd3ea; --berry:#a3196b;
+    --mono:"DM Mono",ui-monospace,Menlo,monospace; --sans:"DM Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--ink);color:var(--blush);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+
+  .app{height:100%;display:grid;grid-template-rows:56px 1fr auto}
+
+  /* top bar */
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:16px}
+  .bar .left{display:flex;align-items:center;gap:20px}
+  .dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#5a4848;display:block}
+  .bar img{height:22px;display:block}
+  .file{font:400 13px var(--mono);color:#c9b8bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec{display:flex;align-items:center;gap:8px;background:var(--pink);color:var(--ink);font:500 13px var(--mono);padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .rec b{width:8px;height:8px;border-radius:50%;background:var(--ink);display:block}
+  .playing .rec b{animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+
+  /* stage */
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;padding:4px 24px 12px;min-height:0}
+  .frame{position:relative;width:100%;max-height:100%;aspect-ratio:1824/776;border-radius:18px;overflow:hidden;background:var(--blush);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+  @supports (aspect-ratio:1){ .frame{width:min(100%, calc((100vh - 56px - 210px) * 1824 / 776))} }
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease, transform 5.2s linear;transform:scale(1)}
+  .frame img.on{opacity:1}
+  .playing .frame img.on{transform:scale(1.018)}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(35,19,19,.72);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+  .stage:hover .nav,.nav:focus-visible{opacity:1}
+  .nav.prev{left:36px}.nav.next{right:36px}
+  .nav svg{width:18px;height:18px}
+
+  /* timeline */
+  .tl{padding:0 24px 44px;user-select:none}
+  .meta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:400 13px var(--mono);color:#c9b8bb;height:38px}
+  .meta .l{display:flex;align-items:center;gap:14px}
+  .meta .r{text-align:right}
+  .meta .c{color:#e4d6d8}
+  .ctl{display:flex;align-items:center;gap:6px}
+  .ctl button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--blush)}
+  .ctl button:hover{background:var(--ink2)}
+  .ctl svg{width:16px;height:16px}
+  .ctl .play{background:var(--pink);color:var(--ink);border-radius:999px;width:36px;height:36px}
+  .ctl .play:hover{background:#f25cb8}
+  .track{position:relative;padding-top:2px;cursor:pointer}
+  .clips{display:flex;gap:6px;height:56px}
+  .clip{position:relative;background:var(--ink2);border-radius:8px;padding:9px 12px;font:400 12px var(--mono);color:#c9b8bb;overflow:hidden;white-space:nowrap;transition:background .2s,color .2s}
+  .clip:hover{background:var(--ink3)}
+  .clip.on{background:var(--pink);color:var(--ink);font-weight:500}
+  .clip span{position:relative;z-index:2;display:inline-block;background:inherit;padding:2px 6px;margin:-2px -6px;border-radius:4px}
+  .clip .ticks{position:absolute;left:0;right:0;bottom:8px;height:10px;display:flex}
+  .clip .ticks i{flex:1;border-left:1px solid rgba(255,248,248,.14)}
+  .clip .ticks i:first-child{border-left:0}
+  .clip.on .ticks i{border-color:rgba(35,19,19,.25)}
+  .ruler{height:14px;margin-top:8px;background:repeating-linear-gradient(90deg,rgba(255,248,248,.22) 0 1px,transparent 1px calc(100% / 56));mask:linear-gradient(#000 0 6px,transparent 6px)}
+  .ruler{-webkit-mask:linear-gradient(#000 0 6px,transparent 6px)}
+  .ph{position:absolute;z-index:1;top:-10px;height:88px;width:2px;background:var(--blush);left:0;pointer-events:none;transform:translateX(-1px)}
+  .ph::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:12px;border-radius:3px;background:var(--blush)}
+  .tc{position:absolute;top:100%;margin-top:6px;left:0;transform:translateX(-50%);background:var(--blush);color:var(--ink);font:500 12px var(--mono);padding:4px 10px;border-radius:6px;pointer-events:none;white-space:nowrap}
+  .ends{display:flex;justify-content:space-between;font:400 11px var(--mono);color:#a8979a;margin-top:30px}
+  .tip{position:absolute;bottom:calc(100% + 10px);transform:translateX(-50%);background:var(--blush);color:var(--ink);font:500 12px var(--mono);padding:6px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+  .track:hover .tip{opacity:1}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:760px){
+    .app{grid-template-rows:52px 1fr auto}
+    .file,.meta .c,.dots,.ends{display:none}
+    .bar,.stage,.tl{padding-left:12px;padding-right:12px}
+    .frame{width:100%}
+    .clip{font-size:0;padding:0}
+    .clips{height:28px;gap:3px}
+    .meta{grid-template-columns:auto 1fr}
+    .tc{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .frame img{transition:opacity .2s}
+    .playing .frame img.on{transform:none}
+    .playing .rec b{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="left">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="lockup.svg" alt="ScreenCharm">
+    </div>
+    <div class="file">screencharm-brand-guidelines.mov</div>
+    <div class="rec" aria-live="off"><b></b><span id="recTime">REC 00:00</span></div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="frame" id="frame" role="img" aria-live="polite"></div>
+    <button class="nav prev" id="prevBtn" aria-label="Previous scene"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button class="nav next" id="nextBtn" aria-label="Next scene"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button>
+  </main>
+
+  <footer class="tl">
+    <div class="meta">
+      <div class="l">
+        <div class="ctl">
+          <button id="back" aria-label="Previous scene"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+          <button class="play" id="play" aria-label="Play"><svg id="playIco" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg></button>
+          <button id="fwd" aria-label="Next scene"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+          <button id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+        </div>
+      </div>
+      <div class="c" id="sceneName">SCENE 01 — COVER</div>
+      <div class="r" id="clock">00:00 / 02:20</div>
+    </div>
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="1" aria-valuemax="28" aria-valuenow="1">
+      <div class="clips" id="clips"></div>
+      <div class="ruler"></div>
+      <div class="ph" id="ph"><div class="tc" id="tc">00:00</div></div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const SCENES=["Cover","Contents","Brand","About","Principles","Voice & tone","Messaging","Logo","Primary lockup","Construction","Clear space & size","Colour versions","App icon","Misuse","Colour","Palette","Contrast","Typography","Typefaces","Type scale","Graphic system","Focus ring","Components","Applications","Social","Posters","Banners","That’s a wrap"];
+const CLIPS=[["00 INTRO",0,2],["01 BRAND",2,7],["02 LOGO",7,14],["03 COLOUR",14,17],["04 TYPE",17,20],["05 GRAPHICS",20,23],["06 IN USE",23,27],["07 OUTRO",27,28]];
+const SEC=5, N=SCENES.length, TOTAL=N*SEC;
+const $=id=>document.getElementById(id);
+const app=$("app"), frame=$("frame"), clipsEl=$("clips"), track=$("track");
+const pad=n=>String(n).padStart(2,"0");
+const fmt=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
+
+// images
+const imgs=SCENES.map((t,i)=>{const im=new Image();im.decoding="async";im.alt="Scene "+pad(i+1)+" — "+t;im.src="scenes/s"+pad(i+1)+".jpg";if(i>2)im.loading="lazy";frame.appendChild(im);return im;});
+
+// clips (gap-aware widths so clip edges line up with time)
+CLIPS.forEach(([name,a,b])=>{const d=document.createElement("div");d.className="clip";d.style.flex=(b-a)+" 1 0";d.dataset.a=a;d.innerHTML='<span>'+(b-a===1?name.slice(0,2):name)+'</span><div class="ticks">'+'<i></i>'.repeat(b-a)+'</div>';clipsEl.appendChild(d);});
+const clipEls=[...clipsEl.children];
+
+let cur=0, t=0, playing=false, last=0;
+
+// map time <-> x using the clip boxes, so the playhead sits inside the right clip
+function xForTime(time){const tr=track.getBoundingClientRect();const si=Math.min(N-1,Math.floor(time/SEC));const ci=CLIPS.findIndex(c=>si>=c[1]&&si<c[2]);const r=clipEls[ci].getBoundingClientRect();const [,a,b]=CLIPS[ci];const f=(time/SEC-a)/(b-a);return r.left-tr.left+Math.max(10,Math.min(r.width-10,f*r.width));}
+function timeForX(x){const tr=track.getBoundingClientRect();for(let ci=0;ci<clipEls.length;ci++){const r=clipEls[ci].getBoundingClientRect();const L=r.left-tr.left,R=r.right-tr.left+6;if(x<R||ci===clipEls.length-1){const [,a,b]=CLIPS[ci];const f=Math.max(0,Math.min(.999,(x-L)/r.width));return (a+f*(b-a))*SEC;}}return 0;}
+
+function show(i,fromPlay){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i!==cur||!imgs[i].classList.contains("on")){imgs.forEach((im,k)=>im.classList.toggle("on",k===i));}
+  cur=i; if(!fromPlay)t=i*SEC;
+  for(const k of [i+1,i+2])if(imgs[k])imgs[k].loading="eager";
+  $("sceneName").textContent="SCENE "+pad(i+1)+" — "+SCENES[i].toUpperCase();
+  frame.setAttribute("aria-label",imgs[i].alt);
+  clipEls.forEach((c,k)=>c.classList.toggle("on",i>=CLIPS[k][1]&&i<CLIPS[k][2]));
+  track.setAttribute("aria-valuenow",i+1);track.setAttribute("aria-valuetext",imgs[i].alt);
+  if(history.replaceState)history.replaceState(null,"","#"+(i+1));
+  paint();
+}
+function paint(){
+  const shown=Math.min(t,TOTAL-0.001);
+  $("ph").style.left=xForTime(shown)+"px";
+  $("tc").textContent=fmt(shown);$("recTime").textContent="REC "+fmt(shown);$("clock").textContent=fmt(shown)+" / "+fmt(TOTAL);
+}
+function setPlay(p){
+  playing=p;app.classList.toggle("playing",p);
+  $("play").setAttribute("aria-label",p?"Pause":"Play");
+  $("playIco").innerHTML=p?'<path d="M4 3h3v10H4zM9 3h3v10H9z"/>':'<path d="M5 3l8 5-8 5z"/>';
+  if(p){if(t>=TOTAL-0.01){t=0;show(0);}last=performance.now();requestAnimationFrame(tick);}
+}
+function tick(now){
+  if(!playing)return;
+  t+=(now-last)/1000;last=now;
+  if(t>=TOTAL){t=TOTAL;paint();setPlay(false);return;}
+  const i=Math.floor(t/SEC);if(i!==cur)show(i,true);else paint();
+  requestAnimationFrame(tick);
+}
+
+$("play").onclick=()=>setPlay(!playing);
+$("back").onclick=$("prevBtn").onclick=()=>{show(cur-1);};
+$("fwd").onclick=$("nextBtn").onclick=()=>{show(cur+1);};
+$("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
+
+// scrub
+let drag=false;
+function scrub(e){const tr=track.getBoundingClientRect();t=timeForX(e.clientX-tr.left);show(Math.floor(t/SEC),true);}
+track.addEventListener("pointerdown",e=>{drag=true;track.setPointerCapture(e.pointerId);scrub(e);});
+track.addEventListener("pointermove",e=>{
+  const tr=track.getBoundingClientRect();const x=e.clientX-tr.left;const s=Math.floor(timeForX(x)/SEC);
+  const tip=$("tip");tip.textContent=pad(s+1)+" · "+SCENES[s];tip.style.left=Math.max(60,Math.min(tr.width-60,x))+"px";
+  if(drag)scrub(e);
+});
+track.addEventListener("pointerup",()=>drag=false);
+track.addEventListener("pointercancel",()=>drag=false);
+
+// keyboard
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key===" "||e.key==="k"){e.preventDefault();setPlay(!playing);}
+  else if(e.key==="ArrowRight"||e.key==="PageDown"||e.key==="l"){e.preventDefault();show(cur+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"||e.key==="j"){e.preventDefault();show(cur-1);}
+  else if(e.key==="Home"){show(0);}else if(e.key==="End"){show(N-1);}
+  else if(e.key==="f"){$("fs").click();}
+});
+// swipe on stage
+let sx=null;$("stage").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("stage").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));sx=null;});
+
+addEventListener("resize",paint);
+addEventListener("hashchange",()=>{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=N&&n-1!==cur)show(n-1);});
+const start=parseInt(location.hash.slice(1));
+show(start>=1&&start<=N?start-1:0);
+</script>
+</body>
+</html>
